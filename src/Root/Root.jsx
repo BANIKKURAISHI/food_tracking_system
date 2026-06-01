@@ -10,6 +10,10 @@ import PrivatRoutes from "../Component/Pages/Privat/PrivatRoutes";
 import Rider from "../Component/Pages/Rider/Rider";
 import Forgetpass from "../Component/Pages/AuthLayout/Forgetpass";
 import SendParcel from "../Component/Pages/Parcel/SendParcel";
+import Dashboard from "../Component/Layout/Dashboard/Dashboard";
+import Mypercel from "../Component/Layout/Dashboard/DashBoardINfo/Mypercel";
+
+
 
 
 
@@ -53,6 +57,16 @@ const router = createBrowserRouter([
       path:'/forgetpassword',
       Component:Forgetpass
     }
+  ]
+  },
+  {
+  path:"/dash-board",
+  element:<PrivatRoutes><Dashboard></Dashboard></PrivatRoutes>,
+  children:[
+   {
+    path:"/dash-board/mypercel",
+    Component:Mypercel
+   } 
   ]
   }
 ]);

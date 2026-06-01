@@ -6,7 +6,7 @@ import useAuth from "../../../Hooks/useAuth";
 const Navbar = () => {
 
   const {user, logOut}=useAuth()
-  
+  console.log(user)
 
   const logOutButton=()=>{
     logOut()
@@ -60,6 +60,18 @@ Coverage
 >
 Parcel
 </NavLink>
+{
+  user && <>
+   <NavLink
+  to="/dash-board"
+  className={({ isActive }) =>
+    isActive ? "text-red-500  mx-3 text-2xl hover:text-orange-500" : "text-green-500  mx-3 text-2xl hover:text-orange-500"
+  }
+>
+Dash Board
+</NavLink>
+  </>
+}
     </>
     return (
         <div>

@@ -1,18 +1,25 @@
+import axios from "axios";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useLoaderData } from "react-router";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../Axios/useAxiosSecure";
 
 const SendParcel = () => {
   const servicesCenters = useLoaderData();
-
+  
   const {
     register,
     watch,
     setValue,
-
+    control,
     handleSubmit,
   } = useForm();
+
+  
+
+  const axiosSecure=useAxiosSecure()
+
 
   // !firstly select Region
   const regionsDuplicate = servicesCenters.map((c) => c.region);
@@ -77,8 +84,7 @@ const SendParcel = () => {
   }, [total, setValue,discount,deliveryCharge]);
 
   const percelButton = (data) => {
-    console.log("all ok", data);
-    Swal.fire({
+  Swal.fire({
   title: "Are you sure?",
   text: "Do you want to confirm this delivery order?",
   icon: "warning",
@@ -87,7 +93,16 @@ const SendParcel = () => {
   cancelButtonColor: "#d33",
   confirmButtonText: "confirmed!"
 }).then((result) => {
-  if (result.isConfirmed) Swal.fire({
+  if (result.isConfirmed)
+    axiosSecure.post('/parcels',data)
+  .then(
+  res=>{
+    console.log(res.data)
+  }
+  ).catch(
+ error=>console.log(error)
+  )
+   Swal.fire({
     title: "Thank You!",
     text: "Your order has been placed accepted.",
     icon: "success"
@@ -145,6 +160,7 @@ const SendParcel = () => {
                   {...register("senderName", { required: true })}
                   className="input input-bordered w-full mb-3"
                   placeholder="Sender Name"
+                 
                 />
                 <input
                   name="senderPhone"
